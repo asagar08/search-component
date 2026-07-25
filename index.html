@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Colour Search — Asian Paints style</title>
+
+  <!-- Display / body face -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body style="font-family:'Plus Jakarta Sans',system-ui;background:#faf8f4;margin:0;">
+
+  <!-- ============ Host page (demo chrome) ============ -->
+  <header style="max-width:1080px;margin:0 auto;padding:40px 20px 8px;">
+    <p style="letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:#9a938a;margin:0 0 6px;">Colour Catalogue</p>
+    <h1 style="font-size:30px;font-weight:700;color:#1c1b19;margin:0 0 22px;">Find your shade</h1>
+
+    <!-- The collapsed bar the user clicks to open the overlay -->
+    <button type="button" class="ap-trigger" id="ap-open" aria-haspopup="dialog" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>
+      </svg>
+      <span>Search colours, families, rooms&hellip;</span>
+    </button>
+  </header>
+
+  <!-- ============ Search overlay (dialog) ============ -->
+  <div class="ap-search">
+    <div class="ap-overlay" id="ap-overlay" role="dialog" aria-modal="true" aria-label="Colour search">
+      <div class="ap-panel" id="ap-panel" role="document">
+
+        <!-- Search field -->
+        <div class="ap-field">
+          <div class="ap-field__box">
+            <svg class="ap-field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>
+            </svg>
+            <label for="ap-input" class="ap-sr">Search colours</label>
+            <input id="ap-input" type="text" autocomplete="off" spellcheck="false"
+                   placeholder="Search"
+                   role="combobox" aria-expanded="true" aria-controls="ap-body" aria-autocomplete="list" />
+
+            <button type="button" class="ap-field__clear" id="ap-clear" aria-label="Clear search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M18 6 6 18M6 6l12 12"></path>
+              </svg>
+            </button>
+            <button type="button" class="ap-field__cam" aria-label="Search by image (visual search)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"></path>
+                <circle cx="12" cy="13" r="3.2"></circle>
+              </svg>
+            </button>
+          </div>
+          <button type="button" class="ap-field__close" id="ap-close" aria-label="Close search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Two-column body — populated by search.js -->
+        <div class="ap-body" id="ap-body">
+          <div class="ap-col ap-col--left"  id="ap-left"></div>
+          <div class="ap-col ap-col--right" id="ap-right"></div>
+        </div>
+
+        <span class="ap-sr" role="status" aria-live="polite" id="ap-status"></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="search.js"></script>
+</body>
+</html>
